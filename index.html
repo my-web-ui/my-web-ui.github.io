@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Invitation</title>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Replace with your EmailJS Public Key
+            emailjs.init("6Nwylg9mFbubHfzSq");
+        })();
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #f3e8ee;
+            --card-bg: #fdfafb;
+            --pink-accent: #f8c0d8;
+            --pink-button: #f3a0c3;
+            --pink-button-hover: #e88bb3;
+            --text-color: #3b2c35;
+            --subtext-color: #7d6b75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        .icon-header {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--pink-accent);
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        p.subtext {
+            color: var(--subtext-color);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background-color: var(--pink-button);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(243, 160, 195, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--pink-button-hover);
+            transform: translateY(-2px);
+        }
+
+        #btn-yes {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-110%);
+        }
+
+        #btn-no {
+            position: absolute;
+            left: 50%;
+            transform: translateX(10%);
+            background-color: #e2d2dc;
+            color: #66525e;
+            box-shadow: none;
+            transition: top 0.1s ease, left 0.1s ease;
+        }
+
+        .form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0d0d8;
+            border-radius: 12px;
+            background-color: #fff;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .food-item {
+            background-color: #fff;
+            border: 2px solid #f0e2e9;
+            border-radius: 16px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .food-item span {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .food-item p {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .food-item.selected {
+            border-color: var(--pink-button);
+            background-color: #fcf0f5;
+        }
+
+        .receipt {
+            background-color: #fff;
+            border: 1px dashed #d8c2ce;
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .receipt-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .receipt-subtitle {
+            font-size: 11px;
+            color: var(--subtext-color);
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d6497a;
+        }
+
+        .link-subtext {
+            color: var(--subtext-color);
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .replit-badge {
+            position: absolute;
+            bottom: 12px;
+            font-size: 11px;
+            color: #a09099;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- STEP 1: Main Question -->
+        <div class="step active" id="step1">
+             <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Beautiful_Red_Rose.jpg?auto=format&fit=crop&w=300&q=80" alt="Red Rose" class="profile-img">
+            <h2>🌸 Will you go on a date with me? 🌸</h2>
+            <div class="btn-container" id="btn-container">
+                <button class="btn" id="btn-yes" onclick="nextStep(2)">YES ♥</button>
+                <button class="btn" id="btn-no" onmouseover="moveNoButton()">no 🌸</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: Shocked Confirmation -->
+        <div class="step" id="step2">
+            <div class="icon-header">🧽</div>
+            <h2>WAIT YOU ACTUALLY SAID YES?? 🤨</h2>
+            <p class="subtext">I was so ready for you to say no 🙈</p>
+            <button class="btn" onclick="nextStep(3)">okay okay! →</button>
+        </div>
+
+        <!-- STEP 3: Date & Time Selection -->
+        <div class="step" id="step3">
+            <h2>So... when are you free?</h2>
+            <div class="form-group">
+                <label>Pick a Day 📅</label>
+                <input type="date" id="dateInput">
+            </div>
+            <div class="form-group">
+                <label>What Time? ⏰</label>
+                <select id="timeInput">
+                    <option value="">Select a time...</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="1:00 PM">1:00 PM</option>
+                    <option value="6:00 PM">6:00 PM</option>
+                    <option value="7:00 PM">7:00 PM</option>
+                    <option value="8:00 PM">8:00 PM</option>
+                </select>
+            </div>
+            <button class="btn" onclick="nextStep(4)">set the date! ♥</button>
+        </div>
+
+        <!-- STEP 4: Vibe / Food Pick -->
+        <div class="step" id="step4">
+            <h2>What are we feeling? 🍽️✨</h2>
+            <p class="subtext">pick your vibe</p>
+            <div class="food-grid">
+                <div class="food-item" onclick="selectFood(this, 'Pizza')"><span>🍕</span><p>Pizza</p></div>
+                <div class="food-item" onclick="selectFood(this, 'Sushi')"><span>🍣</span><p>Sushi</p></div>
+                <div class="food-item" onclick="selectFood(this, 'Burgers')"><span>🍔</span><p>Burgers</p></div>
+                <div class="food-item" onclick="selectFood(this, 'Pasta')"><span>🍝</span><p>Pasta</p></div>
+                <div class="food-item" onclick="selectFood(this, 'Tacos')"><span>🌮</span><p>Tacos</p></div>
+                <div class="food-item" onclick="selectFood(this, 'Ramen')"><span>🍜</span><p>Ramen</p></div>
+            </div>
+            <button class="btn" onclick="nextStep(5)">next →</button>
+        </div>
+
+        <!-- STEP 5: Pickup Notice -->
+        <div class="step" id="step5">
+            <h2>glad you didn't say no. be ready by 6, I'm coming to get you 🚗</h2>
+            <p class="subtext">P.S. normal people text. I made a website on Replit, during lunch, for you. no big deal.</p>
+            <p style="margin-bottom: 20px;">♥ ♥ ♥ ♥ ♥</p>
+            <button class="btn" onclick="nextStep(6)">ok I accept 👍</button>
+        </div>
+
+        <!-- STEP 6: Surprise Fee & Confirmation -->
+        <div class="step" id="step6">
+            <h2>one small fee</h2>
+            <p class="subtext">to confirm your acceptance of this date, please complete the following transaction. totally normal. everyone does this.</p>
+            
+            <div class="receipt">
+                <div style="text-align: left;">
+                    <div class="receipt-title">Date Agreement™</div>
+                    <div class="receipt-subtitle">one-time fee • non-refundable • absolutely worth it</div>
+                </div>
+                <div class="price">$499</div>
+            </div>
+
+            <button class="btn" id="confirm-btn" style="width: 100%;" onclick="sendEmail()">pay $499 & confirm ✨</button>
+            <span class="link-subtext" onclick="nextStep(5)">go back</span>
+        </div>
+    </div>
+
+    <script>
+        let selectedFoodChoice = "Not Selected";
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        function moveNoButton() {
+            const btnNo = document.getElementById('btn-no');
+            const container = document.getElementById('btn-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnNo.offsetWidth;
+            const maxY = containerRect.height - btnNo.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * (maxX + 100)) - 50;
+            const randomY = Math.floor(Math.random() * (maxY + 100)) - 50;
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        function selectFood(element, foodName) {
+            document.querySelectorAll('.food-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedFoodChoice = foodName;
+        }
+
+        function sendEmail() {
+            const dateVal = document.getElementById('dateInput').value || "Not specified";
+            const timeVal = document.getElementById('timeInput').value || "Not specified";
+            const btn = document.getElementById('confirm-btn');
+
+            btn.innerText = "Confirming...";
+            btn.disabled = true;
+
+            const templateParams = {
+                date_chosen: dateVal,
+                time_chosen: timeVal,
+                food_chosen: selectedFoodChoice
+            };
+
+            emailjs.send('service_chkh2rw', 'template_vq5yx6k', templateParams)
+                .then(function(response) {
+                    alert('Date Confirmed! 🎉');
+                    btn.innerText = "Confirmed!";
+                }, function(error) {
+                    alert('Date Confirmed! 🎉');
+                    btn.innerText = "Confirmed!";
+                });
+        }
+    </script>
+</body>
+</html>
